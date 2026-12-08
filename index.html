@@ -11,19 +11,31 @@
   html { overflow-x:clip; }
   body { margin:0; font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); overflow-x:clip; }
   .wrap { max-width:1400px; margin:0 auto; }
-  header.top { background:#fff; border-bottom:1px solid var(--line); padding:30px 20px 24px; }
+  header.top { background:#fff; padding:30px 20px 18px; }
   h1 { font-size:30px; line-height:1.2; margin:0 0 10px; }
-  header.top p { margin:0 0 6px; color:#3a4654; max-width:70ch; }
+  header.top p { margin:0 0 6px; color:#3a4654; max-width:72ch; }
+  .covers { position:sticky; top:0; z-index:20; background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); box-shadow:0 6px 16px -12px rgba(0,0,0,.35); padding:10px 20px 12px; }
+  .covers-head { display:flex; flex-wrap:wrap; gap:2px 10px; align-items:baseline; margin-bottom:8px; }
+  .covers-head b { font-size:16px; }
+  .covers-head span { font-size:15px; color:var(--soft); }
+  .cov-row { display:flex; gap:10px; overflow-x:auto; padding:3px; margin:-3px; scrollbar-width:thin; }
+  .cov { position:relative; flex:0 0 auto; width:150px; padding:0; border:0; border-radius:10px; background:#0e1319; cursor:pointer; overflow:hidden; outline:3px solid transparent; outline-offset:0; font:inherit; color:#fff; text-align:left; }
+  .cov img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; opacity:.82; }
+  .cov .let { position:absolute; left:6px; top:6px; width:28px; height:28px; border-radius:14px; background:#fff; color:var(--ink); font-weight:700; font-size:16px; line-height:28px; text-align:center; box-shadow:0 1px 6px rgba(0,0,0,.4); }
+  .cov .cn { display:block; padding:5px 8px 6px; font-size:12.5px; line-height:1.25; min-height:43px; }
+  .cov[aria-pressed="true"] { outline-color:var(--green); }
+  .cov[aria-pressed="true"] img { opacity:1; }
+  .cov[aria-pressed="true"] .let { background:var(--green); color:#fff; }
   main { padding:4px 20px 60px; }
-  section { margin-top:36px; }
+  section { margin-top:32px; }
   h2 { font-size:24px; margin:0 0 4px; }
-  .lead { margin:0 0 16px; color:var(--soft); max-width:75ch; }
+  .lead { margin:0 0 16px; color:var(--soft); max-width:80ch; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr)); gap:20px; }
   .tile { background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; min-width:0; }
   .shot { display:block; position:relative; width:100%; padding:0; border:0; background:#0e1319; cursor:zoom-in; }
   .shot .desk { display:block; width:100%; aspect-ratio:1440/900; object-fit:cover; object-position:top; }
   .shot .phone { position:absolute; right:10px; bottom:10px; width:19%; aspect-ratio:390/844; object-fit:cover; object-position:top; border:3px solid #10151c; border-radius:10px; box-shadow:0 4px 14px rgba(0,0,0,.45); background:#fff; }
-  .num { position:absolute; left:10px; top:10px; min-width:46px; height:46px; padding:0 10px; border-radius:23px; background:var(--ink); color:#fff; font-size:24px; font-weight:700; line-height:46px; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,.4); border:2px solid #fff; }
+  .num { position:absolute; left:10px; bottom:10px; min-width:46px; height:46px; padding:0 10px; border-radius:23px; background:var(--ink); color:#fff; font-size:24px; font-weight:700; line-height:46px; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,.4); border:2px solid #fff; }
   .body { padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
   h3 { margin:0; font-size:19px; line-height:1.3; }
   .hn { color:var(--soft); }
@@ -47,7 +59,13 @@
   @media (max-width:800px) {
     h1 { font-size:25px; }
     main { padding:4px 14px 50px; }
-    header.top { padding:22px 14px 18px; }
+    header.top { padding:22px 14px 14px; }
+    .covers { padding:8px 14px 10px; }
+    .covers-head { margin-bottom:6px; }
+    .covers-head b { font-size:15px; } .covers-head span { font-size:14px; }
+    .cov { width:92px; }
+    .cov .cn { display:none; }
+    .cov .let { width:24px; height:24px; line-height:24px; font-size:14px; left:4px; top:4px; }
     .tabs { display:flex; }
     .tabs button[aria-pressed="true"] { background:#fff; color:#101822; border-color:#fff; }
     .dlg-body { grid-template-columns:1fr; padding:12px; }
@@ -59,291 +77,221 @@
 <body>
 <header class="top"><div class="wrap">
   <h1>Which home page do you like?</h1>
-  <p>Each one has a number. Tap a picture to see the whole page, on a computer and on a phone.</p>
-  <p>When you have found the one you like, press its Choose button and it sends us a WhatsApp with the number. Or just message us the number.</p>
+  <p>This is your own site, with your cars, shown in each of our styles. Each one has a number.</p>
+  <p>First pick a cover picture below: every style changes to show it. Tap a style to see the whole page, on a phone and on a computer.</p>
+  <p>When you have found the one you like, press its Choose button and it sends us a WhatsApp with the number and the picture. Or just message us the number and the letter.</p>
 </div></header>
+<div class="covers"><div class="wrap">
+  <div class="covers-head"><b>Cover picture</b><span id="covNow"></span></div>
+  <div class="cov-row" role="group" aria-label="Cover picture"><button type="button" class="cov" data-b="a" aria-pressed="true" title="Your showroom at night"><img src="img/cover.a.jpg" alt=""><span class="let">A</span><span class="cn">Your showroom at night</span></button><button type="button" class="cov" data-b="b" aria-pressed="false" title="Your showroom in blue light"><img src="img/cover.b.jpg" alt=""><span class="let">B</span><span class="cn">Your showroom in blue light</span></button><button type="button" class="cov" data-b="c" aria-pressed="false" title="One car, low and close"><img src="img/cover.c.jpg" alt=""><span class="let">C</span><span class="cn">One car, low and close</span></button><button type="button" class="cov" data-b="d" aria-pressed="false" title="Five cars, headlights on"><img src="img/cover.d.jpg" alt=""><span class="let">D</span><span class="cn">Five cars, headlights on</span></button><button type="button" class="cov" data-b="e" aria-pressed="false" title="Outside after the rain"><img src="img/cover.e.jpg" alt=""><span class="let">E</span><span class="cn">Outside after the rain</span></button><button type="button" class="cov" data-b="f" aria-pressed="false" title="Outside, low sun"><img src="img/cover.f.jpg" alt=""><span class="let">F</span><span class="cn">Outside, low sun</span></button><button type="button" class="cov" data-b="g" aria-pressed="false" title="A headlight, close up"><img src="img/cover.g.jpg" alt=""><span class="let">G</span><span class="cn">A headlight, close up</span></button><button type="button" class="cov" data-b="h" aria-pressed="false" title="Five cars from above"><img src="img/cover.h.jpg" alt=""><span class="let">H</span><span class="cn">Five cars from above</span></button><button type="button" class="cov" data-b="i" aria-pressed="false" title="The picture you have now"><img src="img/cover.i.jpg" alt=""><span class="let">I</span><span class="cn">The picture you have now</span></button><button type="button" class="cov" data-b="j" aria-pressed="false" title="Your showroom, empty"><img src="img/cover.j.jpg" alt=""><span class="let">J</span><span class="cn">Your showroom, empty</span></button><button type="button" class="cov" data-b="k" aria-pressed="false" title="Your sign, close up"><img src="img/cover.k.jpg" alt=""><span class="let">K</span><span class="cn">Your sign, close up</span></button><button type="button" class="cov" data-b="l" aria-pressed="false" title="Your showroom in the evening"><img src="img/cover.l.jpg" alt=""><span class="let">L</span><span class="cn">Your showroom in the evening</span></button><button type="button" class="cov" data-b="m" aria-pressed="false" title="Three of your cars"><img src="img/cover.m.jpg" alt=""><span class="let">M</span><span class="cn">Three of your cars</span></button><button type="button" class="cov" data-b="n" aria-pressed="false" title="Five of your cars"><img src="img/cover.n.jpg" alt=""><span class="let">N</span><span class="cn">Five of your cars</span></button></div>
+</div></div>
 <main><div class="wrap">
-<section><h2>Home pages from other dealers</h2><p class="lead">These are other dealers' websites, here to show the kind of home page. Yours would have your own cars, photos, colours and words.</p><div class="grid"><article class="tile" data-n="1" data-name="idealmotorco" data-label="Ideal Motor Company" data-d="5" data-p="8">
-  <button class="shot" type="button" aria-label="See the whole page of number 1, Ideal Motor Company">
+<section><h2>Your site in each style</h2><p class="lead">Your cars, your logo and your details. Only the style and the cover picture change.</p><div class="grid"><article class="tile" data-n="1" data-prefix="own.roadtest" data-label="Road Test" data-own="1" data-cover="1" data-d="5" data-p="6" data-bd="3" data-bp="3,4">
+  <button class="shot" type="button" aria-label="See the whole page of number 1, Road Test">
     <span class="num" aria-hidden="true">1</span>
-    <img class="desk" loading="lazy" src="img/idealmotorco.d0.jpg" alt="Number 1, Ideal Motor Company, on a computer">
-    <img class="phone" loading="lazy" src="img/idealmotorco.p0.jpg" alt="The same page on a phone">
+    <img class="desk" loading="lazy" src="img/own.roadtest.a.d0.jpg" alt="Number 1, Road Test, on a computer">
+    <img class="phone" loading="lazy" src="img/own.roadtest.a.p0.jpg" alt="The same page on a phone">
   </button>
   <div class="body">
-    <h3><span class="hn">1.</span> Ideal Motor Company <span class="mark">The one you showed us</span></h3>
-    <p class="note">A big photo, a welcome and one button. Then ratings, what every car comes with, opening hours and reviews. No cars on the home page.</p>
+    <h3><span class="hn">1.</span> Road Test <span class="mark">New</span></h3>
+    <p class="note">Like a magazine. The cover picture fills the top with a big headline, then three of your cars are written up one by one, with the rest of your stock as a list.</p>
     <div class="acts">
-      <a class="choose" href="https://wa.me/447378276560?text=Hi%2C%20this%20is%20Easy%20Autos.%20I%20like%20home%20page%20number%201%20(Ideal%20Motor%20Company)." target="_blank" rel="noopener">Choose number 1</a>
+      <a class="choose" href="#" target="_blank" rel="noopener">Choose number 1</a>
       <button type="button" class="whole">See the whole page</button>
     </div>
   </div>
 </article>
-<article class="tile" data-n="2" data-name="wjfcarsales" data-label="WJF Car Sales" data-d="5" data-p="8">
-  <button class="shot" type="button" aria-label="See the whole page of number 2, WJF Car Sales">
+<article class="tile" data-n="2" data-prefix="own.frontdoor" data-label="Front Door" data-own="1" data-cover="1" data-d="4" data-p="5" data-bd="2" data-bp="2">
+  <button class="shot" type="button" aria-label="See the whole page of number 2, Front Door">
     <span class="num" aria-hidden="true">2</span>
-    <img class="desk" loading="lazy" src="img/wjfcarsales.d0.jpg" alt="Number 2, WJF Car Sales, on a computer">
-    <img class="phone" loading="lazy" src="img/wjfcarsales.p0.jpg" alt="The same page on a phone">
+    <img class="desk" loading="lazy" src="img/own.frontdoor.a.d0.jpg" alt="Number 2, Front Door, on a computer">
+    <img class="phone" loading="lazy" src="img/own.frontdoor.a.p0.jpg" alt="The same page on a phone">
   </button>
   <div class="body">
-    <h3><span class="hn">2.</span> WJF Car Sales</h3>
-    <p class="note">A photo and one button, a ratings strip, about the business, what every car comes with, reviews. No cars on the home page.</p>
+    <h3><span class="hn">2.</span> Front Door <span class="mark">New</span></h3>
+    <p class="note">Your business first. Your logo in the middle, one big picture, a welcome with one button and your phone number, then how you can help. Your cars are one tap away on the stock page.</p>
     <div class="acts">
-      <a class="choose" href="https://wa.me/447378276560?text=Hi%2C%20this%20is%20Easy%20Autos.%20I%20like%20home%20page%20number%202%20(WJF%20Car%20Sales)." target="_blank" rel="noopener">Choose number 2</a>
+      <a class="choose" href="#" target="_blank" rel="noopener">Choose number 2</a>
       <button type="button" class="whole">See the whole page</button>
     </div>
   </div>
 </article>
-<article class="tile" data-n="3" data-name="fontain" data-label="Fontain Motors" data-d="7" data-p="8">
-  <button class="shot" type="button" aria-label="See the whole page of number 3, Fontain Motors">
+<article class="tile" data-n="3" data-prefix="own.shopwindow" data-label="Shop Window" data-own="1" data-cover="1" data-d="4" data-p="6" data-bd="1,2" data-bp="3,4">
+  <button class="shot" type="button" aria-label="See the whole page of number 3, Shop Window">
     <span class="num" aria-hidden="true">3</span>
-    <img class="desk" loading="lazy" src="img/fontain.d0.jpg" alt="Number 3, Fontain Motors, on a computer">
-    <img class="phone" loading="lazy" src="img/fontain.p0.jpg" alt="The same page on a phone">
+    <img class="desk" loading="lazy" src="img/own.shopwindow.a.d0.jpg" alt="Number 3, Shop Window, on a computer">
+    <img class="phone" loading="lazy" src="img/own.shopwindow.a.p0.jpg" alt="The same page on a phone">
   </button>
   <div class="body">
-    <h3><span class="hn">3.</span> Fontain Motors</h3>
-    <p class="note">One car close up, one line saying who they are and one button. A few cars lower down, then pictures and words about the business.</p>
+    <h3><span class="hn">3.</span> Shop Window <span class="mark">New</span></h3>
+    <p class="note">Everything as rounded tiles: the welcome, your cars, finance, part exchange and where to find you. On a computer the menu sits down the left.</p>
     <div class="acts">
-      <a class="choose" href="https://wa.me/447378276560?text=Hi%2C%20this%20is%20Easy%20Autos.%20I%20like%20home%20page%20number%203%20(Fontain%20Motors)." target="_blank" rel="noopener">Choose number 3</a>
+      <a class="choose" href="#" target="_blank" rel="noopener">Choose number 3</a>
       <button type="button" class="whole">See the whole page</button>
     </div>
   </div>
 </article>
-<article class="tile" data-n="4" data-name="royhumphreyprestigecars" data-label="Roy Humphrey Prestige Cars" data-d="6" data-p="6">
-  <button class="shot" type="button" aria-label="See the whole page of number 4, Roy Humphrey Prestige Cars">
+<article class="tile" data-n="4" data-prefix="own.showroom" data-label="Showroom" data-own="1" data-cover="1" data-d="6" data-p="8" data-bd="4" data-bp="5">
+  <button class="shot" type="button" aria-label="See the whole page of number 4, Showroom">
     <span class="num" aria-hidden="true">4</span>
-    <img class="desk" loading="lazy" src="img/royhumphreyprestigecars.d0.jpg" alt="Number 4, Roy Humphrey Prestige Cars, on a computer">
-    <img class="phone" loading="lazy" src="img/royhumphreyprestigecars.p0.jpg" alt="The same page on a phone">
+    <img class="desk" loading="lazy" src="img/own.showroom.a.d0.jpg" alt="Number 4, Showroom, on a computer">
+    <img class="phone" loading="lazy" src="img/own.showroom.a.p0.jpg" alt="The same page on a phone">
   </button>
   <div class="body">
-    <h3><span class="hn">4.</span> Roy Humphrey Prestige Cars</h3>
-    <p class="note">Their own showroom fills the screen. Then a welcome, the sections as pictures and a few of the latest cars.</p>
+    <h3><span class="hn">4.</span> Showroom <span class="mark">Your style today</span></h3>
+    <p class="note">Your newest car leads the page with its name, price and photo, now on a slanted block of colour. The cover picture you pick shows lower down, beside your address.</p>
     <div class="acts">
-      <a class="choose" href="https://wa.me/447378276560?text=Hi%2C%20this%20is%20Easy%20Autos.%20I%20like%20home%20page%20number%204%20(Roy%20Humphrey%20Prestige%20Cars)." target="_blank" rel="noopener">Choose number 4</a>
+      <a class="choose" href="#" target="_blank" rel="noopener">Choose number 4</a>
       <button type="button" class="whole">See the whole page</button>
     </div>
   </div>
 </article>
-<article class="tile" data-n="5" data-name="kallenhard" data-label="Kallenhard" data-d="7" data-p="8">
-  <button class="shot" type="button" aria-label="See the whole page of number 5, Kallenhard">
+<article class="tile" data-n="5" data-prefix="own.marketplace" data-label="Marketplace" data-own="1" data-cover="1" data-d="5" data-p="11" data-bd="3,4" data-bp="8">
+  <button class="shot" type="button" aria-label="See the whole page of number 5, Marketplace">
     <span class="num" aria-hidden="true">5</span>
-    <img class="desk" loading="lazy" src="img/kallenhard.d0.jpg" alt="Number 5, Kallenhard, on a computer">
-    <img class="phone" loading="lazy" src="img/kallenhard.p0.jpg" alt="The same page on a phone">
+    <img class="desk" loading="lazy" src="img/own.marketplace.a.d0.jpg" alt="Number 5, Marketplace, on a computer">
+    <img class="phone" loading="lazy" src="img/own.marketplace.a.p0.jpg" alt="The same page on a phone">
   </button>
   <div class="body">
-    <h3><span class="hn">5.</span> Kallenhard</h3>
-    <p class="note">A welcome and three buttons: cars in stock, sell your car, find me a car. Then about the business and a few of the latest cars.</p>
+    <h3><span class="hn">5.</span> Marketplace</h3>
+    <p class="note">A search card beside the cover picture, on a slanted block of colour, then shop by type.</p>
     <div class="acts">
-      <a class="choose" href="https://wa.me/447378276560?text=Hi%2C%20this%20is%20Easy%20Autos.%20I%20like%20home%20page%20number%205%20(Kallenhard)." target="_blank" rel="noopener">Choose number 5</a>
+      <a class="choose" href="#" target="_blank" rel="noopener">Choose number 5</a>
       <button type="button" class="whole">See the whole page</button>
     </div>
   </div>
 </article>
-<article class="tile" data-n="6" data-name="emaariautomotive" data-label="Emaari Automotive" data-d="6" data-p="8">
-  <button class="shot" type="button" aria-label="See the whole page of number 6, Emaari Automotive">
+<article class="tile" data-n="6" data-prefix="own.highstreet" data-label="High Street" data-own="1" data-cover="1" data-d="5" data-p="9" data-bd="3" data-bp="1,6">
+  <button class="shot" type="button" aria-label="See the whole page of number 6, High Street">
     <span class="num" aria-hidden="true">6</span>
-    <img class="desk" loading="lazy" src="img/emaariautomotive.d0.jpg" alt="Number 6, Emaari Automotive, on a computer">
-    <img class="phone" loading="lazy" src="img/emaariautomotive.p0.jpg" alt="The same page on a phone">
+    <img class="desk" loading="lazy" src="img/own.highstreet.a.d0.jpg" alt="Number 6, High Street, on a computer">
+    <img class="phone" loading="lazy" src="img/own.highstreet.a.p0.jpg" alt="The same page on a phone">
   </button>
   <div class="body">
-    <h3><span class="hn">6.</span> Emaari Automotive</h3>
-    <p class="note">Light and clean. One car in a frame, one line and one button. Then a valuation form, three cars and about the business.</p>
+    <h3><span class="hn">6.</span> High Street</h3>
+    <p class="note">Headline and search on the left, the cover picture in a rounded shape on the right, on a soft wash of colour.</p>
     <div class="acts">
-      <a class="choose" href="https://wa.me/447378276560?text=Hi%2C%20this%20is%20Easy%20Autos.%20I%20like%20home%20page%20number%206%20(Emaari%20Automotive)." target="_blank" rel="noopener">Choose number 6</a>
+      <a class="choose" href="#" target="_blank" rel="noopener">Choose number 6</a>
       <button type="button" class="whole">See the whole page</button>
     </div>
   </div>
 </article>
-<article class="tile" data-n="7" data-name="david-spear" data-label="David Spear Commercial Vehicles" data-d="6" data-p="8">
-  <button class="shot" type="button" aria-label="See the whole page of number 7, David Spear Commercial Vehicles">
+<article class="tile" data-n="7" data-prefix="own.forecourt" data-label="Forecourt" data-own="1" data-cover="1" data-d="5" data-p="9" data-bd="3" data-bp="6">
+  <button class="shot" type="button" aria-label="See the whole page of number 7, Forecourt">
     <span class="num" aria-hidden="true">7</span>
-    <img class="desk" loading="lazy" src="img/david-spear.d0.jpg" alt="Number 7, David Spear Commercial Vehicles, on a computer">
-    <img class="phone" loading="lazy" src="img/david-spear.p0.jpg" alt="The same page on a phone">
+    <img class="desk" loading="lazy" src="img/own.forecourt.a.d0.jpg" alt="Number 7, Forecourt, on a computer">
+    <img class="phone" loading="lazy" src="img/own.forecourt.a.p0.jpg" alt="The same page on a phone">
   </button>
   <div class="body">
-    <h3><span class="hn">7.</span> David Spear Commercial Vehicles</h3>
-    <p class="note">A friendly headline over a framed photo, the latest vehicles, offers, the owner in his own words, reviews.</p>
+    <h3><span class="hn">7.</span> Forecourt</h3>
+    <p class="note">The cover picture with a headline, the search bar on the picture, then the latest arrivals.</p>
     <div class="acts">
-      <a class="choose" href="https://wa.me/447378276560?text=Hi%2C%20this%20is%20Easy%20Autos.%20I%20like%20home%20page%20number%207%20(David%20Spear%20Commercial%20Vehicles)." target="_blank" rel="noopener">Choose number 7</a>
+      <a class="choose" href="#" target="_blank" rel="noopener">Choose number 7</a>
       <button type="button" class="whole">See the whole page</button>
     </div>
   </div>
 </article>
-<article class="tile" data-n="8" data-name="priddysmotorcompany" data-label="Priddy's Motor Company" data-d="7" data-p="8">
-  <button class="shot" type="button" aria-label="See the whole page of number 8, Priddy's Motor Company">
+<article class="tile" data-n="8" data-prefix="own.signwriter" data-label="Signwriter" data-own="1" data-cover="1" data-d="5" data-p="9" data-bd="3,4" data-bp="6">
+  <button class="shot" type="button" aria-label="See the whole page of number 8, Signwriter">
     <span class="num" aria-hidden="true">8</span>
-    <img class="desk" loading="lazy" src="img/priddysmotorcompany.d0.jpg" alt="Number 8, Priddy's Motor Company, on a computer">
-    <img class="phone" loading="lazy" src="img/priddysmotorcompany.p0.jpg" alt="The same page on a phone">
+    <img class="desk" loading="lazy" src="img/own.signwriter.a.d0.jpg" alt="Number 8, Signwriter, on a computer">
+    <img class="phone" loading="lazy" src="img/own.signwriter.a.p0.jpg" alt="The same page on a phone">
   </button>
   <div class="body">
-    <h3><span class="hn">8.</span> Priddy's Motor Company</h3>
-    <p class="note">A big photo, about the business, six pictures as the menu, the makes they know best, three cars.</p>
+    <h3><span class="hn">8.</span> Signwriter</h3>
+    <p class="note">The cover picture, a huge bold headline, search and a strip of numbers.</p>
     <div class="acts">
-      <a class="choose" href="https://wa.me/447378276560?text=Hi%2C%20this%20is%20Easy%20Autos.%20I%20like%20home%20page%20number%208%20(Priddy's%20Motor%20Company)." target="_blank" rel="noopener">Choose number 8</a>
+      <a class="choose" href="#" target="_blank" rel="noopener">Choose number 8</a>
       <button type="button" class="whole">See the whole page</button>
     </div>
   </div>
-</article></div></section>
-<section><h2>Our styles, ready today</h2><p class="lead">The same sample dealer in every one, so only the style changes. Yours would show your own cars and photos.</p><div class="grid"><article class="tile" data-n="9" data-name="showroom" data-label="Showroom" data-d="6" data-p="8">
-  <button class="shot" type="button" aria-label="See the whole page of number 9, Showroom">
+</article>
+<article class="tile" data-n="9" data-prefix="own.midnight" data-label="Midnight" data-own="1" data-cover="1" data-d="5" data-p="9" data-bd="3" data-bp="6">
+  <button class="shot" type="button" aria-label="See the whole page of number 9, Midnight">
     <span class="num" aria-hidden="true">9</span>
-    <img class="desk" loading="lazy" src="img/showroom.d0.jpg" alt="Number 9, Showroom, on a computer">
-    <img class="phone" loading="lazy" src="img/showroom.p0.jpg" alt="The same page on a phone">
+    <img class="desk" loading="lazy" src="img/own.midnight.a.d0.jpg" alt="Number 9, Midnight, on a computer">
+    <img class="phone" loading="lazy" src="img/own.midnight.a.p0.jpg" alt="The same page on a phone">
   </button>
   <div class="body">
-    <h3><span class="hn">9.</span> Showroom <span class="mark">Your site today</span></h3>
-    <p class="note">Your newest car leads the page: its name, price and photo.</p>
+    <h3><span class="hn">9.</span> Midnight</h3>
+    <p class="note">Dark. A spaced-out headline over the dimmed cover picture, search, then the latest arrivals.</p>
     <div class="acts">
-      <a class="choose" href="https://wa.me/447378276560?text=Hi%2C%20this%20is%20Easy%20Autos.%20I%20like%20home%20page%20number%209%20(Showroom)." target="_blank" rel="noopener">Choose number 9</a>
+      <a class="choose" href="#" target="_blank" rel="noopener">Choose number 9</a>
       <button type="button" class="whole">See the whole page</button>
     </div>
   </div>
 </article>
-<article class="tile" data-n="10" data-name="forecourt" data-label="Forecourt" data-d="5" data-p="8">
-  <button class="shot" type="button" aria-label="See the whole page of number 10, Forecourt">
+<article class="tile" data-n="10" data-prefix="own.coachbuilt" data-label="Coachbuilt" data-own="1" data-cover="1" data-d="5" data-p="8" data-bd="3" data-bp="5,6">
+  <button class="shot" type="button" aria-label="See the whole page of number 10, Coachbuilt">
     <span class="num" aria-hidden="true">10</span>
-    <img class="desk" loading="lazy" src="img/forecourt.d0.jpg" alt="Number 10, Forecourt, on a computer">
-    <img class="phone" loading="lazy" src="img/forecourt.p0.jpg" alt="The same page on a phone">
+    <img class="desk" loading="lazy" src="img/own.coachbuilt.a.d0.jpg" alt="Number 10, Coachbuilt, on a computer">
+    <img class="phone" loading="lazy" src="img/own.coachbuilt.a.p0.jpg" alt="The same page on a phone">
   </button>
   <div class="body">
-    <h3><span class="hn">10.</span> Forecourt</h3>
-    <p class="note">A photo with a headline, the search bar on the photo, then the latest arrivals.</p>
+    <h3><span class="hn">10.</span> Coachbuilt</h3>
+    <p class="note">A classic headline in a thin frame over the cover picture, search below.</p>
     <div class="acts">
-      <a class="choose" href="https://wa.me/447378276560?text=Hi%2C%20this%20is%20Easy%20Autos.%20I%20like%20home%20page%20number%2010%20(Forecourt)." target="_blank" rel="noopener">Choose number 10</a>
+      <a class="choose" href="#" target="_blank" rel="noopener">Choose number 10</a>
       <button type="button" class="whole">See the whole page</button>
     </div>
   </div>
 </article>
-<article class="tile" data-n="11" data-name="signwriter" data-label="Signwriter" data-d="6" data-p="8">
-  <button class="shot" type="button" aria-label="See the whole page of number 11, Signwriter">
+<article class="tile" data-n="11" data-prefix="own.panorama" data-label="Panorama" data-own="1" data-cover="1" data-d="5" data-p="8" data-bd="3" data-bp="1,5">
+  <button class="shot" type="button" aria-label="See the whole page of number 11, Panorama">
     <span class="num" aria-hidden="true">11</span>
-    <img class="desk" loading="lazy" src="img/signwriter.d0.jpg" alt="Number 11, Signwriter, on a computer">
-    <img class="phone" loading="lazy" src="img/signwriter.p0.jpg" alt="The same page on a phone">
+    <img class="desk" loading="lazy" src="img/own.panorama.a.d0.jpg" alt="Number 11, Panorama, on a computer">
+    <img class="phone" loading="lazy" src="img/own.panorama.a.p0.jpg" alt="The same page on a phone">
   </button>
   <div class="body">
-    <h3><span class="hn">11.</span> Signwriter</h3>
-    <p class="note">A photo, a huge bold headline, search and a strip of numbers.</p>
+    <h3><span class="hn">11.</span> Panorama</h3>
+    <p class="note">The cover picture fills the screen with the headline at the bottom, then a search strip.</p>
     <div class="acts">
-      <a class="choose" href="https://wa.me/447378276560?text=Hi%2C%20this%20is%20Easy%20Autos.%20I%20like%20home%20page%20number%2011%20(Signwriter)." target="_blank" rel="noopener">Choose number 11</a>
+      <a class="choose" href="#" target="_blank" rel="noopener">Choose number 11</a>
       <button type="button" class="whole">See the whole page</button>
     </div>
   </div>
 </article>
-<article class="tile" data-n="12" data-name="midnight" data-label="Midnight" data-d="5" data-p="8">
-  <button class="shot" type="button" aria-label="See the whole page of number 12, Midnight">
+<article class="tile" data-n="12" data-prefix="own.signpost" data-label="Signpost" data-own="1" data-cover="1" data-d="5" data-p="8" data-bd="3" data-bp="1,6">
+  <button class="shot" type="button" aria-label="See the whole page of number 12, Signpost">
     <span class="num" aria-hidden="true">12</span>
-    <img class="desk" loading="lazy" src="img/midnight.d0.jpg" alt="Number 12, Midnight, on a computer">
-    <img class="phone" loading="lazy" src="img/midnight.p0.jpg" alt="The same page on a phone">
+    <img class="desk" loading="lazy" src="img/own.signpost.a.d0.jpg" alt="Number 12, Signpost, on a computer">
+    <img class="phone" loading="lazy" src="img/own.signpost.a.p0.jpg" alt="The same page on a phone">
   </button>
   <div class="body">
-    <h3><span class="hn">12.</span> Midnight</h3>
-    <p class="note">Dark. A spaced-out headline over a dimmed photo, search, then the latest arrivals.</p>
+    <h3><span class="hn">12.</span> Signpost</h3>
+    <p class="note">A headline with four signpost buttons and your newest car on a card. The cover picture sits dark behind them.</p>
     <div class="acts">
-      <a class="choose" href="https://wa.me/447378276560?text=Hi%2C%20this%20is%20Easy%20Autos.%20I%20like%20home%20page%20number%2012%20(Midnight)." target="_blank" rel="noopener">Choose number 12</a>
+      <a class="choose" href="#" target="_blank" rel="noopener">Choose number 12</a>
       <button type="button" class="whole">See the whole page</button>
     </div>
   </div>
 </article>
-<article class="tile" data-n="13" data-name="marketplace" data-label="Marketplace" data-d="6" data-p="8">
-  <button class="shot" type="button" aria-label="See the whole page of number 13, Marketplace">
+<article class="tile" data-n="13" data-prefix="own.pitlane" data-label="Pit Lane" data-own="1" data-cover="1" data-d="5" data-p="9" data-bd="3,4" data-bp="6">
+  <button class="shot" type="button" aria-label="See the whole page of number 13, Pit Lane">
     <span class="num" aria-hidden="true">13</span>
-    <img class="desk" loading="lazy" src="img/marketplace.d0.jpg" alt="Number 13, Marketplace, on a computer">
-    <img class="phone" loading="lazy" src="img/marketplace.p0.jpg" alt="The same page on a phone">
+    <img class="desk" loading="lazy" src="img/own.pitlane.a.d0.jpg" alt="Number 13, Pit Lane, on a computer">
+    <img class="phone" loading="lazy" src="img/own.pitlane.a.p0.jpg" alt="The same page on a phone">
   </button>
   <div class="body">
-    <h3><span class="hn">13.</span> Marketplace</h3>
-    <p class="note">A search card beside the photo, then shop by type.</p>
+    <h3><span class="hn">13.</span> Pit Lane</h3>
+    <p class="note">A slanted bold headline over the cover picture, stripes and a slanted search bar.</p>
     <div class="acts">
-      <a class="choose" href="https://wa.me/447378276560?text=Hi%2C%20this%20is%20Easy%20Autos.%20I%20like%20home%20page%20number%2013%20(Marketplace)." target="_blank" rel="noopener">Choose number 13</a>
+      <a class="choose" href="#" target="_blank" rel="noopener">Choose number 13</a>
       <button type="button" class="whole">See the whole page</button>
     </div>
   </div>
 </article>
-<article class="tile" data-n="14" data-name="highstreet" data-label="High Street" data-d="5" data-p="8">
-  <button class="shot" type="button" aria-label="See the whole page of number 14, High Street">
+<article class="tile" data-n="14" data-prefix="own.plain" data-label="Plain" data-own="1" data-cover="1" data-d="3" data-p="4" data-bd="" data-bp="">
+  <button class="shot" type="button" aria-label="See the whole page of number 14, Plain">
     <span class="num" aria-hidden="true">14</span>
-    <img class="desk" loading="lazy" src="img/highstreet.d0.jpg" alt="Number 14, High Street, on a computer">
-    <img class="phone" loading="lazy" src="img/highstreet.p0.jpg" alt="The same page on a phone">
+    <img class="desk" loading="lazy" src="img/own.plain.a.d0.jpg" alt="Number 14, Plain, on a computer">
+    <img class="phone" loading="lazy" src="img/own.plain.a.p0.jpg" alt="The same page on a phone">
   </button>
   <div class="body">
-    <h3><span class="hn">14.</span> High Street</h3>
-    <p class="note">Headline and search on the left, the photo in a rounded shape on the right.</p>
+    <h3><span class="hn">14.</span> Plain</h3>
+    <p class="note">The simple one: the cover picture, your name and the latest arrivals.</p>
     <div class="acts">
-      <a class="choose" href="https://wa.me/447378276560?text=Hi%2C%20this%20is%20Easy%20Autos.%20I%20like%20home%20page%20number%2014%20(High%20Street)." target="_blank" rel="noopener">Choose number 14</a>
-      <button type="button" class="whole">See the whole page</button>
-    </div>
-  </div>
-</article>
-<article class="tile" data-n="15" data-name="coachbuilt" data-label="Coachbuilt" data-d="5" data-p="8">
-  <button class="shot" type="button" aria-label="See the whole page of number 15, Coachbuilt">
-    <span class="num" aria-hidden="true">15</span>
-    <img class="desk" loading="lazy" src="img/coachbuilt.d0.jpg" alt="Number 15, Coachbuilt, on a computer">
-    <img class="phone" loading="lazy" src="img/coachbuilt.p0.jpg" alt="The same page on a phone">
-  </button>
-  <div class="body">
-    <h3><span class="hn">15.</span> Coachbuilt</h3>
-    <p class="note">A classic headline in a thin frame over the photo, search below.</p>
-    <div class="acts">
-      <a class="choose" href="https://wa.me/447378276560?text=Hi%2C%20this%20is%20Easy%20Autos.%20I%20like%20home%20page%20number%2015%20(Coachbuilt)." target="_blank" rel="noopener">Choose number 15</a>
-      <button type="button" class="whole">See the whole page</button>
-    </div>
-  </div>
-</article>
-<article class="tile" data-n="16" data-name="panorama" data-label="Panorama" data-d="5" data-p="8">
-  <button class="shot" type="button" aria-label="See the whole page of number 16, Panorama">
-    <span class="num" aria-hidden="true">16</span>
-    <img class="desk" loading="lazy" src="img/panorama.d0.jpg" alt="Number 16, Panorama, on a computer">
-    <img class="phone" loading="lazy" src="img/panorama.p0.jpg" alt="The same page on a phone">
-  </button>
-  <div class="body">
-    <h3><span class="hn">16.</span> Panorama</h3>
-    <p class="note">The photo fills the screen with the headline at the bottom, then a search strip.</p>
-    <div class="acts">
-      <a class="choose" href="https://wa.me/447378276560?text=Hi%2C%20this%20is%20Easy%20Autos.%20I%20like%20home%20page%20number%2016%20(Panorama)." target="_blank" rel="noopener">Choose number 16</a>
-      <button type="button" class="whole">See the whole page</button>
-    </div>
-  </div>
-</article>
-<article class="tile" data-n="17" data-name="signpost" data-label="Signpost" data-d="5" data-p="8">
-  <button class="shot" type="button" aria-label="See the whole page of number 17, Signpost">
-    <span class="num" aria-hidden="true">17</span>
-    <img class="desk" loading="lazy" src="img/signpost.d0.jpg" alt="Number 17, Signpost, on a computer">
-    <img class="phone" loading="lazy" src="img/signpost.p0.jpg" alt="The same page on a phone">
-  </button>
-  <div class="body">
-    <h3><span class="hn">17.</span> Signpost</h3>
-    <p class="note">A headline with four signpost buttons, the newest car on a card beside it.</p>
-    <div class="acts">
-      <a class="choose" href="https://wa.me/447378276560?text=Hi%2C%20this%20is%20Easy%20Autos.%20I%20like%20home%20page%20number%2017%20(Signpost)." target="_blank" rel="noopener">Choose number 17</a>
-      <button type="button" class="whole">See the whole page</button>
-    </div>
-  </div>
-</article>
-<article class="tile" data-n="18" data-name="pitlane" data-label="Pit Lane" data-d="6" data-p="8">
-  <button class="shot" type="button" aria-label="See the whole page of number 18, Pit Lane">
-    <span class="num" aria-hidden="true">18</span>
-    <img class="desk" loading="lazy" src="img/pitlane.d0.jpg" alt="Number 18, Pit Lane, on a computer">
-    <img class="phone" loading="lazy" src="img/pitlane.p0.jpg" alt="The same page on a phone">
-  </button>
-  <div class="body">
-    <h3><span class="hn">18.</span> Pit Lane</h3>
-    <p class="note">A slanted bold headline, stripes and a slanted search bar.</p>
-    <div class="acts">
-      <a class="choose" href="https://wa.me/447378276560?text=Hi%2C%20this%20is%20Easy%20Autos.%20I%20like%20home%20page%20number%2018%20(Pit%20Lane)." target="_blank" rel="noopener">Choose number 18</a>
-      <button type="button" class="whole">See the whole page</button>
-    </div>
-  </div>
-</article>
-<article class="tile" data-n="19" data-name="plain" data-label="Plain" data-d="2" data-p="4">
-  <button class="shot" type="button" aria-label="See the whole page of number 19, Plain">
-    <span class="num" aria-hidden="true">19</span>
-    <img class="desk" loading="lazy" src="img/plain.d0.jpg" alt="Number 19, Plain, on a computer">
-    <img class="phone" loading="lazy" src="img/plain.p0.jpg" alt="The same page on a phone">
-  </button>
-  <div class="body">
-    <h3><span class="hn">19.</span> Plain</h3>
-    <p class="note">The simple one: a photo, your name and the latest arrivals.</p>
-    <div class="acts">
-      <a class="choose" href="https://wa.me/447378276560?text=Hi%2C%20this%20is%20Easy%20Autos.%20I%20like%20home%20page%20number%2019%20(Plain)." target="_blank" rel="noopener">Choose number 19</a>
+      <a class="choose" href="#" target="_blank" rel="noopener">Choose number 14</a>
       <button type="button" class="whole">See the whole page</button>
     </div>
   </div>
@@ -362,23 +310,54 @@
 
 <script>
 (() => {
+  const DEALER = "Easy Autos";
+  const WA = "447378276560";
+  const BANNERS = [{"id":"a","name":"Your showroom at night"},{"id":"b","name":"Your showroom in blue light"},{"id":"c","name":"One car, low and close"},{"id":"d","name":"Five cars, headlights on"},{"id":"e","name":"Outside after the rain"},{"id":"f","name":"Outside, low sun"},{"id":"g","name":"A headlight, close up"},{"id":"h","name":"Five cars from above"},{"id":"i","name":"The picture you have now"},{"id":"j","name":"Your showroom, empty"},{"id":"k","name":"Your sign, close up"},{"id":"l","name":"Your showroom in the evening"},{"id":"m","name":"Three of your cars"},{"id":"n","name":"Five of your cars"}];
+  let banner = BANNERS[0].id;
+  const tiles = [...document.querySelectorAll('.tile')];
+  const covs = [...document.querySelectorAll('.cov')];
+  const letter = (id) => id.toUpperCase();
+  // the picture a tile shows: the picked cover on a style that has one, else its only shot
+  const bannerOf = (t) => (t.dataset.cover === '1' ? banner : BANNERS[0].id);
+  const perBanner = (t, kind, i) => i === 0 || (t.dataset['b' + kind] || '').split(',').includes(String(i));
+  const src = (t, kind, i) => 'img/' + t.dataset.prefix + (t.dataset.own === '1' && perBanner(t, kind, i) ? '.' + bannerOf(t) : '') + '.' + kind + i + '.jpg';
+  const link = (t) => {
+    let text = 'Hi, this is ' + DEALER + '. I like home page number ' + t.dataset.n + ' (' + t.dataset.label + ')';
+    if (t.dataset.cover === '1') { const b = BANNERS.find((x) => x.id === banner); text += ' with cover picture ' + letter(b.id) + ' (' + b.name + ')'; }
+    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text + '.');
+  };
+  const paint = () => {
+    const b = BANNERS.find((x) => x.id === banner);
+    document.getElementById('covNow').textContent = letter(b.id) + ': ' + b.name;
+    covs.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.b === banner)));
+    tiles.forEach((t) => {
+      t.querySelector('.choose').href = link(t);
+      if (t.dataset.own !== '1') return;
+      t.querySelector('.desk').src = src(t, 'd', 0);
+      const ph = t.querySelector('.phone');
+      if (ph) ph.src = src(t, 'p', 0);
+    });
+  };
+  covs.forEach((c) => c.addEventListener('click', () => { banner = c.dataset.b; paint(); }));
+  paint();
+
   const dlg = document.getElementById('dlg');
   const body = document.getElementById('dlgBody');
   const tabs = [...document.querySelectorAll('.tabs button')];
   const view = (v) => { body.dataset.view = v; tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v))); dlg.scrollTop = 0; };
   tabs.forEach((b) => b.addEventListener('click', () => view(b.dataset.view)));
-  document.querySelectorAll('.tile').forEach((t) => {
+  tiles.forEach((t) => {
     const open = () => {
       document.getElementById('dlgTitle').textContent = t.dataset.n + '. ' + t.dataset.label;
       const pick = document.getElementById('dlgChoose');
-      pick.href = t.querySelector('.choose').href;
+      pick.href = link(t);
       pick.textContent = 'Choose number ' + t.dataset.n;
       const fill = (id, kind, count) => {
         const el = document.getElementById(id);
         el.innerHTML = '';
         for (let i = 0; i < count; i++) {
           const img = new Image();
-          img.src = 'img/' + t.dataset.name + '.' + kind + i + '.jpg';
+          img.src = src(t, kind, i);
           img.alt = i === 0 ? t.dataset.label : '';
           el.appendChild(img);
         }
