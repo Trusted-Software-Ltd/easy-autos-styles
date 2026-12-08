@@ -19,6 +19,16 @@
   .covers-head b { font-size:16px; }
   .covers-head span { font-size:15px; color:var(--soft); }
   .cov-row { display:flex; gap:10px; overflow-x:auto; padding:3px; margin:-3px; scrollbar-width:thin; }
+  .cov-wrap { position:relative; }
+  .cov-arrow { display:none; position:absolute; top:calc(50% - 6px); transform:translateY(-50%); z-index:2; width:46px; height:46px; border-radius:23px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.3); padding:0; align-items:center; justify-content:center; }
+  .cov-arrow svg { width:22px; height:22px; }
+  .cov-arrow:hover { background:var(--ink); color:#fff; }
+  .cov-arrow.prev { left:-12px; } .cov-arrow.next { right:-12px; }
+  .cov-wrap::before, .cov-wrap::after { content:''; position:absolute; top:0; bottom:0; width:70px; z-index:1; pointer-events:none; opacity:0; transition:opacity .15s; }
+  .cov-wrap::before { left:-3px; background:linear-gradient(90deg,#fff,rgba(255,255,255,0)); }
+  .cov-wrap::after { right:-3px; background:linear-gradient(270deg,#fff,rgba(255,255,255,0)); }
+  .cov-wrap[data-more-left="1"]::before, .cov-wrap[data-more-right="1"]::after { opacity:1; }
+  @media (hover:hover) and (pointer:fine) { .cov-arrow:not([hidden]) { display:flex; } }
   .cov { position:relative; flex:0 0 auto; width:150px; padding:0; border:0; border-radius:10px; background:#0e1319; cursor:pointer; overflow:hidden; outline:3px solid transparent; outline-offset:0; font:inherit; color:#fff; text-align:left; }
   .cov img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; opacity:.82; }
   .cov .let { position:absolute; left:6px; top:6px; width:28px; height:28px; border-radius:14px; background:#fff; color:var(--ink); font-weight:700; font-size:16px; line-height:28px; text-align:center; box-shadow:0 1px 6px rgba(0,0,0,.4); }
@@ -82,8 +92,12 @@
   <p>When you have found the one you like, press its Choose button and it sends us a WhatsApp with the number and the picture. Or just message us the number and the letter.</p>
 </div></header>
 <div class="covers"><div class="wrap">
-  <div class="covers-head"><b>Cover picture</b><span id="covNow"></span></div>
-  <div class="cov-row" role="group" aria-label="Cover picture"><button type="button" class="cov" data-b="a" aria-pressed="true" title="Your showroom at night"><img src="img/cover.a.jpg" alt=""><span class="let">A</span><span class="cn">Your showroom at night</span></button><button type="button" class="cov" data-b="b" aria-pressed="false" title="Your showroom in blue light"><img src="img/cover.b.jpg" alt=""><span class="let">B</span><span class="cn">Your showroom in blue light</span></button><button type="button" class="cov" data-b="c" aria-pressed="false" title="One car, low and close"><img src="img/cover.c.jpg" alt=""><span class="let">C</span><span class="cn">One car, low and close</span></button><button type="button" class="cov" data-b="d" aria-pressed="false" title="Five cars, headlights on"><img src="img/cover.d.jpg" alt=""><span class="let">D</span><span class="cn">Five cars, headlights on</span></button><button type="button" class="cov" data-b="e" aria-pressed="false" title="Outside after the rain"><img src="img/cover.e.jpg" alt=""><span class="let">E</span><span class="cn">Outside after the rain</span></button><button type="button" class="cov" data-b="f" aria-pressed="false" title="Outside, low sun"><img src="img/cover.f.jpg" alt=""><span class="let">F</span><span class="cn">Outside, low sun</span></button><button type="button" class="cov" data-b="g" aria-pressed="false" title="A headlight, close up"><img src="img/cover.g.jpg" alt=""><span class="let">G</span><span class="cn">A headlight, close up</span></button><button type="button" class="cov" data-b="h" aria-pressed="false" title="Five cars from above"><img src="img/cover.h.jpg" alt=""><span class="let">H</span><span class="cn">Five cars from above</span></button><button type="button" class="cov" data-b="i" aria-pressed="false" title="The picture you have now"><img src="img/cover.i.jpg" alt=""><span class="let">I</span><span class="cn">The picture you have now</span></button><button type="button" class="cov" data-b="j" aria-pressed="false" title="Your showroom, empty"><img src="img/cover.j.jpg" alt=""><span class="let">J</span><span class="cn">Your showroom, empty</span></button><button type="button" class="cov" data-b="k" aria-pressed="false" title="Your sign, close up"><img src="img/cover.k.jpg" alt=""><span class="let">K</span><span class="cn">Your sign, close up</span></button><button type="button" class="cov" data-b="l" aria-pressed="false" title="Your showroom in the evening"><img src="img/cover.l.jpg" alt=""><span class="let">L</span><span class="cn">Your showroom in the evening</span></button><button type="button" class="cov" data-b="m" aria-pressed="false" title="Three of your cars"><img src="img/cover.m.jpg" alt=""><span class="let">M</span><span class="cn">Three of your cars</span></button><button type="button" class="cov" data-b="n" aria-pressed="false" title="Five of your cars"><img src="img/cover.n.jpg" alt=""><span class="let">N</span><span class="cn">Five of your cars</span></button></div>
+  <div class="covers-head"><b>Cover picture</b><span id="covNow"></span><span>14 to choose from</span></div>
+  <div class="cov-wrap">
+    <button type="button" class="cov-arrow prev" aria-label="Earlier cover pictures" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="cov-row" role="group" aria-label="Cover picture"><button type="button" class="cov" data-b="a" aria-pressed="true" title="Your showroom at night"><img src="img/cover.a.jpg" alt=""><span class="let">A</span><span class="cn">Your showroom at night</span></button><button type="button" class="cov" data-b="b" aria-pressed="false" title="Your showroom in blue light"><img src="img/cover.b.jpg" alt=""><span class="let">B</span><span class="cn">Your showroom in blue light</span></button><button type="button" class="cov" data-b="c" aria-pressed="false" title="One car, low and close"><img src="img/cover.c.jpg" alt=""><span class="let">C</span><span class="cn">One car, low and close</span></button><button type="button" class="cov" data-b="d" aria-pressed="false" title="Five cars, headlights on"><img src="img/cover.d.jpg" alt=""><span class="let">D</span><span class="cn">Five cars, headlights on</span></button><button type="button" class="cov" data-b="e" aria-pressed="false" title="Outside after the rain"><img src="img/cover.e.jpg" alt=""><span class="let">E</span><span class="cn">Outside after the rain</span></button><button type="button" class="cov" data-b="f" aria-pressed="false" title="Outside, low sun"><img src="img/cover.f.jpg" alt=""><span class="let">F</span><span class="cn">Outside, low sun</span></button><button type="button" class="cov" data-b="g" aria-pressed="false" title="A headlight, close up"><img src="img/cover.g.jpg" alt=""><span class="let">G</span><span class="cn">A headlight, close up</span></button><button type="button" class="cov" data-b="h" aria-pressed="false" title="Five cars from above"><img src="img/cover.h.jpg" alt=""><span class="let">H</span><span class="cn">Five cars from above</span></button><button type="button" class="cov" data-b="i" aria-pressed="false" title="The picture you have now"><img src="img/cover.i.jpg" alt=""><span class="let">I</span><span class="cn">The picture you have now</span></button><button type="button" class="cov" data-b="j" aria-pressed="false" title="Your showroom, empty"><img src="img/cover.j.jpg" alt=""><span class="let">J</span><span class="cn">Your showroom, empty</span></button><button type="button" class="cov" data-b="k" aria-pressed="false" title="Your sign, close up"><img src="img/cover.k.jpg" alt=""><span class="let">K</span><span class="cn">Your sign, close up</span></button><button type="button" class="cov" data-b="l" aria-pressed="false" title="Your showroom in the evening"><img src="img/cover.l.jpg" alt=""><span class="let">L</span><span class="cn">Your showroom in the evening</span></button><button type="button" class="cov" data-b="m" aria-pressed="false" title="Three of your cars"><img src="img/cover.m.jpg" alt=""><span class="let">M</span><span class="cn">Three of your cars</span></button><button type="button" class="cov" data-b="n" aria-pressed="false" title="Five of your cars"><img src="img/cover.n.jpg" alt=""><span class="let">N</span><span class="cn">Five of your cars</span></button></div>
+    <button type="button" class="cov-arrow next" aria-label="More cover pictures" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
 </div></div>
 <main><div class="wrap">
 <section><h2>Your site in each style</h2><p class="lead">Your cars, your logo and your details. Only the style and the cover picture change.</p><div class="grid"><article class="tile" data-n="1" data-prefix="own.roadtest" data-label="Road Test" data-own="1" data-cover="1" data-d="5" data-p="6" data-bd="3" data-bp="3,4">
@@ -206,7 +220,7 @@
     </div>
   </div>
 </article>
-<article class="tile" data-n="9" data-prefix="own.midnight" data-label="Midnight" data-own="1" data-cover="1" data-d="5" data-p="9" data-bd="3" data-bp="6">
+<article class="tile" data-n="9" data-prefix="own.midnight" data-label="Midnight" data-own="1" data-cover="1" data-d="5" data-p="8" data-bd="3" data-bp="6">
   <button class="shot" type="button" aria-label="See the whole page of number 9, Midnight">
     <span class="num" aria-hidden="true">9</span>
     <img class="desk" loading="lazy" src="img/own.midnight.a.d0.jpg" alt="Number 9, Midnight, on a computer">
@@ -316,6 +330,17 @@
   let banner = BANNERS[0].id;
   const tiles = [...document.querySelectorAll('.tile')];
   const covs = [...document.querySelectorAll('.cov')];
+  // the strip of cover pictures runs off the side: arrows (on a computer) and a faded edge say there are more
+  const covWrap = document.querySelector('.cov-wrap'), covRow = covWrap.querySelector('.cov-row');
+  const covPrev = covWrap.querySelector('.cov-arrow.prev'), covNext = covWrap.querySelector('.cov-arrow.next');
+  const covEnds = () => {
+    const left = covRow.scrollLeft > 4, right = covRow.scrollLeft + covRow.clientWidth < covRow.scrollWidth - 4;
+    covPrev.hidden = !left; covNext.hidden = !right;
+    covWrap.dataset.moreLeft = left ? '1' : '0'; covWrap.dataset.moreRight = right ? '1' : '0';
+  };
+  const covStep = (dir) => covRow.scrollBy({ left: dir * Math.max(160, covRow.clientWidth - 200), behavior: 'smooth' });
+  covPrev.addEventListener('click', () => covStep(-1)); covNext.addEventListener('click', () => covStep(1));
+  covRow.addEventListener('scroll', covEnds, { passive: true }); addEventListener('resize', covEnds); addEventListener('load', covEnds); covEnds();
   const letter = (id) => id.toUpperCase();
   // the picture a tile shows: the picked cover on a style that has one, else its only shot
   const bannerOf = (t) => (t.dataset.cover === '1' ? banner : BANNERS[0].id);
